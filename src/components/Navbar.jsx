@@ -1,10 +1,13 @@
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 import { SocialBar } from "./";
 import useTheme from "../hooks/useTheme";
 
 const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
   const { theme, toggleTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const location = useLocation();
+  const isGalleryPage = location.pathname === "/gallery";
 
   const workCats = [
     { label: "All", value: "All" },
@@ -20,10 +23,34 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
     { label: "Renovation", value: "Renovation" }
   ];
 
+  const NavLink = ({ href, children, ...props }) => {
+    const isExternal = href.startsWith("#");
+    if (isExternal && isGalleryPage) {
+      return (
+        <Link 
+          to={`/${href}`}
+          className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4"
+          {...props}
+        >
+          {children}
+        </Link>
+      );
+    }
+    return (
+      <a 
+        href={href}
+        className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4"
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  };
+
   return (
     <header className="sticky top-0 z-30 bg-white/80 dark:bg-[#0a0f1e]/90 backdrop-blur-xl border-b border-blue-200/70 dark:border-blue-900/50 shadow-2xl">
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
-        <a href="#hero" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3">
           <img
             src="/logo.png"
             alt="BB BENGAL & CO logo"
@@ -32,20 +59,16 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
           <span className="font-bold tracking-tight text-slate-900 dark:text-white drop-shadow-sm text-2xl sm:text-xl leading-none">
             BB BENGAL & CO
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6 text-sm">
-          <a href="#hero" className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4">
-            Home
-          </a>
-          <a href="#about" className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4">
-            About
-          </a>
+          <NavLink href="#hero">Home</NavLink>
+          <NavLink href="#about">About</NavLink>
           
           {/* Work Dropdown */}
           <div className="relative group">
-            <a 
+            <NavLink 
               href="#ourwork" 
               onClick={() => setActiveWorkFilter && setActiveWorkFilter("All")}
               className="flex items-center gap-1 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4 py-2"
@@ -54,18 +77,18 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
               <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
-            </a>
+            </NavLink>
             <div className="absolute left-0 mt-0 pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-50">
                <div className="bg-white dark:bg-[#0a0f1e] border border-blue-200/70 dark:border-blue-900/50 rounded-xl shadow-xl overflow-hidden">
                  {workCats.map(cat => (
-                   <a 
+                   <NavLink 
                      key={cat.value}
                      href="#ourwork"
                      onClick={() => setActiveWorkFilter && setActiveWorkFilter(cat.value)}
                      className="block px-4 py-3 text-slate-600 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-colors border-b border-gray-100 dark:border-gray-800 last:border-0"
                    >
                      {cat.label}
-                   </a>
+                   </NavLink>
                  ))}
                </div>
             </div>
@@ -73,7 +96,7 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
 
           {/* Services Dropdown */}
           <div className="relative group">
-            <a 
+            <NavLink 
               href="#services" 
               onClick={() => setActiveServiceFilter && setActiveServiceFilter("All")}
               className="flex items-center gap-1 text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4 py-2"
@@ -82,26 +105,35 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
               <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
-            </a>
+            </NavLink>
             <div className="absolute left-0 mt-0 pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-50">
                <div className="bg-white dark:bg-[#0a0f1e] border border-blue-200/70 dark:border-blue-900/50 rounded-xl shadow-xl overflow-hidden">
                  {serviceCats.map(cat => (
-                   <a 
+                   <NavLink 
                      key={cat.value}
                      href="#services"
                      onClick={() => setActiveServiceFilter && setActiveServiceFilter(cat.value)}
                      className="block px-4 py-3 text-slate-600 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 dark:hover:text-blue-400 transition-colors border-b border-gray-100 dark:border-gray-800 last:border-0"
                    >
                      {cat.label}
-                   </a>
+                   </NavLink>
                  ))}
                </div>
             </div>
           </div>
 
-          <a href="#contact" className="text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-all duration-300 hover:underline underline-offset-4">
-            Contact
-          </a>
+          <Link 
+            to="/gallery" 
+            className={`transition-all duration-300 hover:underline underline-offset-4 ${
+              isGalleryPage 
+                ? "text-blue-600 dark:text-blue-400 font-semibold" 
+                : "text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white"
+            }`}
+          >
+            Gallery
+          </Link>
+
+          <NavLink href="#contact">Contact</NavLink>
         </div>
 
         <div className="hidden md:flex items-center gap-4">
@@ -114,9 +146,9 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
           >
             {theme === "dark" ? "🌙" : "☀"}
           </button>
-          <a href="#contact" className="px-6 py-2.5 rounded-full bg-blue-500 hover:bg-blue-600 text-sm font-medium text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+          <NavLink href="#contact" className="px-6 py-2.5 rounded-full bg-blue-500 hover:bg-blue-600 text-sm font-medium text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
             Get in touch
-          </a>
+          </NavLink>
         </div>
 
         {/* Mobile menu */}
@@ -147,16 +179,38 @@ const Navbar = ({ setActiveWorkFilter, setActiveServiceFilter }) => {
       {/* Mobile menu dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-blue-200/70 dark:border-blue-900/50 bg-white/90 dark:bg-[#0a0f1e]/95 backdrop-blur-xl p-4 space-y-4 shadow-2xl">
-          {["Home", "About", "Our Work", "Services", "Contact"].map((item) => (
-            <a key={item} href={`#${item.toLowerCase().replace(" ", "")}`} onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105">
-              {item}
-            </a>
-          ))}
+          {["Home", "About", "Our Work", "Services", "Gallery", "Contact"].map((item) => {
+            const href = `#${item.toLowerCase().replace(" ", "")}`;
+            if (item === "Gallery") {
+              return (
+                <Link 
+                  key={item} 
+                  to="/gallery" 
+                  onClick={() => setMobileMenuOpen(false)} 
+                  className={`block py-2 transition-all duration-300 hover:scale-105 ${
+                    isGalleryPage ? "text-blue-600 dark:text-blue-400 font-bold" : "text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
+                  }`}
+                >
+                  {item}
+                </Link>
+              );
+            }
+            return (
+              <NavLink 
+                key={item} 
+                href={href} 
+                onClick={() => setMobileMenuOpen(false)} 
+                className="block py-2 text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105"
+              >
+                {item}
+              </NavLink>
+            );
+          })}
           <div className="flex items-center justify-between pt-2">
             <SocialBar />
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="px-4 py-1.5 rounded-full bg-blue-500 hover:bg-blue-600 text-xs text-white shadow-lg">
+            <NavLink href="#contact" onClick={() => setMobileMenuOpen(false)} className="px-4 py-1.5 rounded-full bg-blue-500 hover:bg-blue-600 text-xs text-white shadow-lg">
               Get in touch
-            </a>
+            </NavLink>
           </div>
         </div>
       )}
