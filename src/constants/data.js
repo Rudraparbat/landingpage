@@ -1,21 +1,51 @@
 export const serviceList = [
   {
-    title: "Complete Interiors for Your Home",
+    title: "All Type of Civil Finishing Work",
     desc:
-      "From living rooms to bedrooms, we create cohesive designs that combine style, comfort, and functionality for your entire home.",
-    category: "Residential",
+      "Comprehensive civil finishing solutions including plastering, flooring, wall treatments, and final touches to deliver a polished, ready-to-use space.",
+    category: "Civil",
   },
   {
-    title: "Smart Kitchens & Modular Spaces",
+    title: "Interior with Design",
     desc:
-      "Custom modular solutions for kitchens, wardrobes, and storage, designed to maximize space and simplify your daily life.",
-    category: "Modular",
+      "End-to-end interior design services combining aesthetic vision with functional planning to create beautiful, livable spaces tailored to your lifestyle.",
+    category: "Interior",
   },
   {
-    title: "Transform Your Home Effortlessly",
+    title: "Tiles Work",
     desc:
-      "We handle renovations and home makeovers with precision, turning outdated spaces into modern, stylish, and functional interiors.",
-    category: "Renovation",
+      "Professional tile installation for floors, walls, kitchens, and bathrooms using premium materials and precise craftsmanship for a flawless finish.",
+    category: "Civil",
+  },
+  {
+    title: "False Ceiling",
+    desc:
+      "Custom false ceiling designs including POP, gypsum, and modular ceilings to enhance aesthetics, hide wiring, and improve lighting integration.",
+    category: "Interior",
+  },
+  {
+    title: "Putty & Painting",
+    desc:
+      "Expert wall putty application and premium painting services with a range of finishes and textures for smooth, long-lasting, and vibrant walls.",
+    category: "Civil",
+  },
+  {
+    title: "Wooden Work",
+    desc:
+      "Custom wooden furniture, wardrobes, doors, window frames, and decorative woodwork crafted with quality timber and superior finishing.",
+    category: "Interior",
+  },
+  {
+    title: "CCTV Work",
+    desc:
+      "Complete CCTV surveillance system installation including camera setup, DVR/NVR configuration, cabling, and remote monitoring for security.",
+    category: "Security",
+  },
+  {
+    title: "Fire Alarm",
+    desc:
+      "Fire alarm system installation and maintenance with smoke detectors, heat sensors, and centralized control panels for building safety compliance.",
+    category: "Security",
   },
 ];
 

@@ -43,6 +43,12 @@ const Contact = () => {
               <p className="text-sm"><a href="mailto:bbbengal15@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition">bbbengal15@gmail.com</a></p>
               <p className="text-sm"><a href="mailto:bidyutdas2007@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition">bidyutdas2007@gmail.com</a></p>
             </div>
+
+            <div>
+              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Tax Details</h3>
+              <p className="text-sm">GST NO: 19ABCFB7842E1ZG</p>
+              <p className="text-sm">PAN NO: ABCFB7842E</p>
+            </div>
           </div>
           
           <SocialBar />

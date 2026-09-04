@@ -10,7 +10,7 @@ const Hero = () => {
           <div className="space-y-4 relative z-10">
             <p className="text-xs uppercase tracking-[0.2em] text-blue-400">BB BENGAL & CO – Commercial Interior Design Experts</p>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-slate-900 dark:text-white drop-shadow-2xl">
-              Transforming Commercial Spaces with <span className="text-blue-400">Style, Precision</span> & Smart Design
+              Developing & Civil Construction
             </h1>
             <p className="text-sm md:text-base text-slate-600 dark:text-gray-300 max-w-lg leading-relaxed">
               Smart interior solutions for modern businesses—designed to enhance functionality, aesthetics, and brand identity.
