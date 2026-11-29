@@ -1,7 +1,49 @@
 import React from "react";
+import PropTypes from "prop-types";
 import SectionTitle from "./SectionTitle";
-import { SocialBar } from "./";
+import SocialBar from "./SocialBar";
+import Reveal from "./Reveal";
 import useContactForm from "../hooks/useContactForm";
+import { ADDRESS_LINES, PHONES, EMAILS, TAX_DETAILS } from "../constants/contact";
+import { ArrowRight, DocIcon, MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
+
+const InfoBlock = ({ icon, title, children }) => (
+  <div className="flex gap-4">
+    <span className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[4px] bg-white/[0.06] text-[#74b7f1] ring-1 ring-white/10">{icon}</span>
+    <div>
+      <h3 className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-on-ink-muted">{title}</h3>
+      <div className="mt-2 space-y-1 text-[0.95rem] leading-relaxed text-white/90">{children}</div>
+    </div>
+  </div>
+);
+
+InfoBlock.propTypes = {
+  icon: PropTypes.node.isRequired,
+  title: PropTypes.string.isRequired,
+  children: PropTypes.node,
+};
+
+const Field = ({ id, label, error, children, className = "" }) => (
+  <div className={className}>
+    <label htmlFor={id} className="mb-2 block text-xs font-bold uppercase tracking-[0.14em] text-muted">
+      {label}
+    </label>
+    {children}
+    {error && (
+      <p id={`${id}-error`} className="mt-2 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+        {error}
+      </p>
+    )}
+  </div>
+);
+
+Field.propTypes = {
+  id: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+  error: PropTypes.string,
+  children: PropTypes.node,
+  className: PropTypes.string,
+};
 
 const Contact = () => {
   const {
@@ -16,112 +58,133 @@ const Contact = () => {
     handleContactSubmit,
   } = useContactForm();
 
+  const linkCls = "link-underline hover:text-white";
+
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-4 py-10 md:py-12 border-t border-blue-200/70 dark:border-blue-900/50 bg-white/60 dark:bg-[#0a0f1e]/50 backdrop-blur-sm">
-      <SectionTitle label="Contact us" />
-      <div className="mt-8 grid md:grid-cols-2 gap-10">
-        <div className="space-y-6 text-sm md:text-base text-slate-700 dark:text-gray-300">
-          <p>Ready to transform your space? Get in touch with our interior experts today.</p>
-          
-          <div className="space-y-4 pt-4">
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Head Office</h3>
-              <p className="text-sm">BB Bengal & Co</p>
-              <p className="text-sm">S/H/1 B.P first lane, Mahesh</p>
-              <p className="text-sm">Serampur, Hooghly</p>
-              <p className="text-sm">West Bengal, Pin 712202</p>
-            </div>
-            
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Phone</h3>
-              <p className="text-sm"><a href="tel:+918478807327" className="hover:text-blue-600 dark:hover:text-blue-400 transition">+91 8478807327</a></p>
-              <p className="text-sm"><a href="tel:+917439100473" className="hover:text-blue-600 dark:hover:text-blue-400 transition">+91 7439100473</a></p>
-            </div>
-            
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Email</h3>
-              <p className="text-sm"><a href="mailto:bbbengal15@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition">bbbengal15@gmail.com</a></p>
-              <p className="text-sm"><a href="mailto:bidyutdas2007@gmail.com" className="hover:text-blue-600 dark:hover:text-blue-400 transition">bidyutdas2007@gmail.com</a></p>
+    <section id="contact" className="relative section-y">
+      <div className="container-x">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <SectionTitle index="05" label="Contact us" className="lg:col-span-7" />
+          <Reveal delay={0.1} className="lg:col-span-5">
+            <p className="text-lg leading-relaxed text-muted">Ready to transform your space? Get in touch with our interior experts today.</p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.15} y={40} className="mt-14 grid overflow-hidden rounded-[6px] border border-line shadow-[0_40px_80px_-50px_rgba(0,0,0,0.5)] lg:grid-cols-12">
+          {/* Details panel */}
+          <div className="relative isolate overflow-hidden bg-ink p-8 sm:p-10 lg:col-span-5 text-on-ink">
+            <div className="absolute inset-0 -z-10 blueprint opacity-70" aria-hidden="true" />
+            <div className="absolute -bottom-32 -left-32 -z-10 h-80 w-80 rounded-full bg-[#1769b8]/30 blur-[100px]" aria-hidden="true" />
+
+            <div className="space-y-8">
+              <InfoBlock icon={<MapPinIcon />} title="Head Office">
+                <address className="not-italic">
+                  {ADDRESS_LINES.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                </address>
+              </InfoBlock>
+
+              <InfoBlock icon={<PhoneIcon />} title="Phone">
+                {PHONES.map((p) => (
+                  <p key={p.href}>
+                    <a href={p.href} className={linkCls}>
+                      {p.label}
+                    </a>
+                  </p>
+                ))}
+              </InfoBlock>
+
+              <InfoBlock icon={<MailIcon />} title="Email">
+                {EMAILS.map((e) => (
+                  <p key={e.href} className="break-all">
+                    <a href={e.href} className={linkCls}>
+                      {e.label}
+                    </a>
+                  </p>
+                ))}
+              </InfoBlock>
+
+              <InfoBlock icon={<DocIcon />} title="Tax Details">
+                {TAX_DETAILS.map((t) => (
+                  <p key={t} className="tabular-nums">
+                    {t}
+                  </p>
+                ))}
+              </InfoBlock>
             </div>
 
-            <div>
-              <h3 className="font-semibold text-slate-900 dark:text-white mb-2">Tax Details</h3>
-              <p className="text-sm">GST NO: 19ABCFB7842E1ZG</p>
-              <p className="text-sm">PAN NO: ABCFB7842E</p>
+            <div className="mt-10 border-t border-white/10 pt-8">
+              <SocialBar tone="ink" />
             </div>
           </div>
-          
-          <SocialBar />
-        </div>
-        <form className="space-y-4" onSubmit={handleContactSubmit}>
-          <div>
-            <label htmlFor="contact-name" className="block text-xs font-medium text-slate-600 dark:text-gray-400 mb-1">Name</label>
-            <input
-              id="contact-name"
-              type="text"
-              value={contactName}
-              onChange={(e) => setContactName(e.target.value)}
-              className="w-full rounded-lg bg-white border border-blue-200/70 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400 dark:bg-[#0f172a]/80 dark:border-blue-900/50 dark:text-white dark:placeholder-gray-500"
-              placeholder="Your name"
-              aria-label="Your full name"
-              aria-required="true"
-              aria-describedby={contactErrors.name ? "contact-name-error" : undefined}
-              required
-            />
-            {contactErrors.name && (
-              <p id="contact-name-error" className="text-[11px] text-red-600 mt-1" role="alert">{contactErrors.name}</p>
-            )}
-          </div>
-          <div>
-            <label htmlFor="contact-email" className="block text-xs font-medium text-slate-600 dark:text-gray-400 mb-1">Email</label>
-            <input
-              id="contact-email"
-              type="email"
-              value={contactEmail}
-              onChange={(e) => setContactEmail(e.target.value)}
-              className="w-full rounded-lg bg-white border border-blue-200/70 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400 dark:bg-[#0f172a]/80 dark:border-blue-900/50 dark:text-white dark:placeholder-gray-500"
-              placeholder="you@example.com"
-              aria-label="Your email address"
-              aria-required="true"
-              aria-describedby={contactErrors.email ? "contact-email-error" : undefined}
-              required
-            />
-            {contactErrors.email && (
-              <p id="contact-email-error" className="text-[11px] text-red-600 mt-1" role="alert">{contactErrors.email}</p>
-            )}
-          </div>
-          <div>
-            <label htmlFor="contact-message" className="block text-xs font-medium text-slate-600 dark:text-gray-400 mb-1">Message</label>
-            <textarea
-              id="contact-message"
-              rows={4}
-              value={contactMessage}
-              onChange={(e) => setContactMessage(e.target.value)}
-              className="w-full rounded-lg bg-white border border-blue-200/70 px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all text-slate-900 placeholder-slate-400 dark:bg-[#0f172a]/80 dark:border-blue-900/50 dark:text-white dark:placeholder-gray-500"
-              placeholder="Tell us about your project..."
-              aria-label="Your message"
-              aria-required="true"
-              aria-describedby={contactErrors.message ? "contact-message-error" : undefined}
-              required
-            />
-            {contactErrors.message && (
-              <p id="contact-message-error" className="text-[11px] text-red-600 mt-1" role="alert">{contactErrors.message}</p>
-            )}
-          </div>
-          <button 
-            type="submit" 
-            className="px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-sm font-medium text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 w-full md:w-auto focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 dark:focus:ring-offset-[#0a0f1e] disabled:opacity-70" 
-            aria-busy={contactStatus === "loading"}
-            disabled={contactStatus === "loading"}
-            aria-label={contactStatus === "loading" ? "Sending your message" : "Send contact form"}
-          >
-            {contactStatus === "loading" ? "Sending..." : "Send message"}
-          </button>
-          <div id="contact-status" className="text-[11px]">
-            {contactStatus === "success" && <span className="text-green-600">Message sent successfully.</span>}
-            {contactStatus === "error" && <span className="text-red-600">Something went wrong. Please try again.</span>}
-          </div>
-        </form>
+
+          {/* Form */}
+          <form className="bg-surface p-8 sm:p-10 lg:p-12 lg:col-span-7 flex flex-col gap-6" onSubmit={handleContactSubmit} noValidate>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="contact-name" label="Name" error={contactErrors.name}>
+                <input
+                  id="contact-name"
+                  type="text"
+                  autoComplete="name"
+                  value={contactName}
+                  onChange={(e) => setContactName(e.target.value)}
+                  className="field"
+                  placeholder="Your name"
+                  aria-required="true"
+                  aria-invalid={contactErrors.name ? "true" : undefined}
+                  aria-describedby={contactErrors.name ? "contact-name-error" : undefined}
+                  required
+                />
+              </Field>
+              <Field id="contact-email" label="Email" error={contactErrors.email}>
+                <input
+                  id="contact-email"
+                  type="email"
+                  autoComplete="email"
+                  value={contactEmail}
+                  onChange={(e) => setContactEmail(e.target.value)}
+                  className="field"
+                  placeholder="you@example.com"
+                  aria-required="true"
+                  aria-invalid={contactErrors.email ? "true" : undefined}
+                  aria-describedby={contactErrors.email ? "contact-email-error" : undefined}
+                  required
+                />
+              </Field>
+            </div>
+            <Field id="contact-message" label="Message" error={contactErrors.message} className="flex flex-1 flex-col">
+              <textarea
+                id="contact-message"
+                rows={6}
+                value={contactMessage}
+                onChange={(e) => setContactMessage(e.target.value)}
+                className="field flex-1 min-h-40 resize-none"
+                placeholder="Tell us about your project..."
+                aria-required="true"
+                aria-invalid={contactErrors.message ? "true" : undefined}
+                aria-describedby={contactErrors.message ? "contact-message-error" : undefined}
+                required
+              />
+            </Field>
+
+            <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div id="contact-status" className="text-sm font-medium" aria-live="polite">
+                {contactStatus === "success" && <span className="text-emerald-600 dark:text-emerald-400">Message sent successfully.</span>}
+                {contactStatus === "error" && <span className="text-red-600 dark:text-red-400">Something went wrong. Please try again.</span>}
+              </div>
+              <button
+                type="submit"
+                className="btn btn-primary w-full sm:w-auto disabled:opacity-70 disabled:cursor-wait"
+                aria-busy={contactStatus === "loading"}
+                disabled={contactStatus === "loading"}
+              >
+                {contactStatus === "loading" ? "Sending..." : "Send message"}
+                <ArrowRight className="btn-arrow w-4 h-4" />
+              </button>
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   );

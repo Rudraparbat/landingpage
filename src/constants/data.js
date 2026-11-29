@@ -78,3 +78,17 @@ export const workCards = [
     ],
   },
 ];
+
+// Filter options for "Our Work" (values match workCards[].tag)
+export const workCategories = [
+  { label: "All", value: "All" },
+  { label: "Home", value: "Home" },
+  { label: "Civil Work", value: "civil work" },
+  { label: "Interior", value: "Interior" },
+];
+
+// Filter options for "Our Services" (derived from serviceList[].category)
+export const serviceCategories = [
+  "All",
+  ...new Set(serviceList.map((s) => s.category)),
+].map((c) => ({ label: c, value: c }));

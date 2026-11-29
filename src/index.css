@@ -1,8 +1,310 @@
 @config "../tailwind.config.js";
 @import "tailwindcss";
 
-/* optional custom styles */
-html {
-  scroll-behavior: smooth;
+/* Class-based dark mode (toggled by useTheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Light = warm architectural off-white; Dark = deep structural ink.
+   Brand blue is taken from the BB Bengal logo.
+------------------------------------------------------------------- */
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #ecebe6;
+  --line: rgba(14, 20, 32, 0.1);
+  --line-strong: rgba(14, 20, 32, 0.18);
+  --text: #0e1420;
+  --muted: #586172;
+  --brand: #1769b8;
+  --brand-strong: #0f5296;
+  --brand-soft: rgba(23, 105, 184, 0.09);
+  --accent: #4a3db5;
+  --ink: #0a0f19;
+  --ink-2: #111827;
+  --on-ink: #eef1f5;
+  --on-ink-muted: #9aa4b4;
+  --shadow-color: 220 30% 12%;
+  color-scheme: light;
 }
 
+.dark {
+  --bg: #080c14;
+  --surface: #0e141f;
+  --surface-2: #131b29;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef1f5;
+  --muted: #98a2b3;
+  --brand: #3d9be9;
+  --brand-strong: #74b7f1;
+  --brand-soft: rgba(61, 155, 233, 0.12);
+  --accent: #7c6ff0;
+  --ink: #05080e;
+  --ink-2: #0c121c;
+  --shadow-color: 220 60% 2%;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Archivo", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Offset in-page anchors for the fixed header */
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Accessible focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ------------------------------------------------------------------
+   Reusable components
+------------------------------------------------------------------- */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x { padding-inline: 2rem; }
+  }
+
+  .section-y {
+    padding-block: 5rem;
+  }
+  @media (min-width: 768px) {
+    .section-y { padding-block: 7.5rem; }
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.9rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+      box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  .btn .btn-arrow { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px var(--brand);
+  }
+  .btn-primary:hover {
+    background: var(--brand-strong);
+    box-shadow: 0 16px 32px -14px var(--brand);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    color: var(--text);
+    border-color: var(--line-strong);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+    transform: translateY(-2px);
+  }
+
+  /* Outline button on dark (ink) panels */
+  .btn-outline-ink {
+    color: var(--on-ink);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .btn-outline-ink:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+  }
+
+  /* Card surface */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.04);
+  }
+
+  /* Text inputs */
+  .field {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+  .field::placeholder { color: var(--muted); opacity: 0.7; }
+  .field:hover { border-color: var(--muted); }
+  .field:focus {
+    outline: none;
+    border-color: var(--brand);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+  }
+  .field[aria-invalid="true"] { border-color: #dc2626; }
+
+  /* Blueprint grid backdrop */
+  .blueprint {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .blueprint-light {
+    background-image:
+      linear-gradient(to right, var(--line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Corner registration marks (architectural drawing detail) */
+  .corner-marks {
+    position: relative;
+  }
+  .corner-marks::before,
+  .corner-marks::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--brand);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .corner-marks::before {
+    top: -10px;
+    left: -10px;
+    border-top: 2px solid;
+    border-left: 2px solid;
+  }
+  .corner-marks::after {
+    bottom: -10px;
+    right: -10px;
+    border-bottom: 2px solid;
+    border-right: 2px solid;
+  }
+
+  /* Underline link animation */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease, color 0.25s ease;
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}

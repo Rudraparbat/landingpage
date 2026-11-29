@@ -1,40 +1,51 @@
 import React from "react";
 import PropTypes from "prop-types";
+// eslint-disable-next-line no-unused-vars
 import { motion } from "framer-motion";
+import { ServiceIcon } from "./Icons";
 
-const ServiceCard = ({ title, desc, index }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
+const ServiceCard = React.forwardRef(({ title, desc, category, index = 0, number }, ref) => (
+  <motion.article
+    ref={ref}
+    layout
+    initial={{ opacity: 0, y: 24 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay: index * 0.1 }}
-    className="group relative h-full bg-white/60 dark:bg-[#0f172a]/60 p-6 rounded-2xl border border-white/20 dark:border-white/10 shadow-lg shadow-blue-500/5 backdrop-blur-xl overflow-hidden hover:border-blue-500/40 hover:-translate-y-1 hover:shadow-blue-500/10 transition-all duration-300"
+    exit={{ opacity: 0, scale: 0.97 }}
+    viewport={{ once: true, amount: 0.2 }}
+    transition={{ duration: 0.6, delay: (index % 4) * 0.08, ease: [0.2, 0.7, 0.2, 1] }}
+    className="group relative flex h-full flex-col border-r border-b border-line bg-surface p-7 sm:p-8 transition-colors duration-500 hover:bg-bg"
   >
-    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-    
-    <div className="relative z-10">
-        <div className="mb-4 inline-flex items-center justify-center w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-500 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300">
-            {/* Simple decorative icon based on first letter or generic */}
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-        </div>
+    {/* Top accent line on hover */}
+    <span className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-brand transition-transform duration-500 group-hover:scale-x-100" />
 
-        <h3 className="text-lg font-bold mb-3 text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-            {title}
-        </h3>
-        
-        <p className="text-sm text-slate-600 dark:text-gray-400 leading-relaxed">
-            {desc}
-        </p>
+    <div className="flex items-start justify-between">
+      <span className="grid h-14 w-14 place-items-center rounded-[4px] border border-line bg-brand-soft text-brand transition-all duration-500 group-hover:bg-brand group-hover:text-white group-hover:border-brand group-hover:-translate-y-1">
+        <ServiceIcon title={title} className="w-6 h-6" />
+      </span>
+      {number ? (
+        <span className="font-display text-sm font-bold tabular-nums text-muted/60">{String(number).padStart(2, "0")}</span>
+      ) : null}
     </div>
-  </motion.div>
-);
+
+    <h3 className="mt-8 font-display text-xl font-bold leading-snug tracking-tight text-fg transition-colors duration-300 group-hover:text-brand">
+      {title}
+    </h3>
+    <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{desc}</p>
+
+    {category ? (
+      <span className="mt-auto pt-6 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-muted/80">{category}</span>
+    ) : null}
+  </motion.article>
+));
+
+ServiceCard.displayName = "ServiceCard";
 
 ServiceCard.propTypes = {
   title: PropTypes.string.isRequired,
   desc: PropTypes.string.isRequired,
+  category: PropTypes.string,
   index: PropTypes.number,
+  number: PropTypes.number,
 };
 
 export default ServiceCard;

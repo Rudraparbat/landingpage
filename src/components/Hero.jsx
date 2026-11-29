@@ -1,83 +1,91 @@
 import React from "react";
-import { BackgroundBeams } from "./BackgroundBeams";
+// eslint-disable-next-line no-unused-vars
+import { motion } from "framer-motion";
+import Picture from "./Picture";
+import { ArrowRight } from "./Icons";
+import { serviceList } from "../constants/data";
+
+const EASE = [0.2, 0.7, 0.2, 1];
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 32 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, delay, ease: EASE },
+});
 
 const Hero = () => {
   return (
-    <section id="hero" className="w-full">
-      <div className="max-w-6xl mx-auto px-4 py-12 md:py-16">
-        <div className="relative rounded-xl p-6 -m-4 overflow-hidden border border-transparent dark:border-white/5 isolate">
-          <BackgroundBeams />
-          <div className="space-y-4 relative z-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-blue-400">BB BENGAL & CO – Commercial Interior Design Experts</p>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-slate-900 dark:text-white drop-shadow-2xl">
-              Developing & Civil Construction
-            </h1>
-            <p className="text-sm md:text-base text-slate-600 dark:text-gray-300 max-w-lg leading-relaxed">
+    <section id="hero" className="relative isolate overflow-hidden bg-ink text-on-ink">
+      {/* Blueprint grid + soft brand glow */}
+      <div className="absolute inset-0 -z-10 blueprint [mask-image:radial-gradient(ellipse_at_30%_40%,black_30%,transparent_80%)]" aria-hidden="true" />
+      <div className="absolute -top-40 -left-40 -z-10 h-[520px] w-[520px] rounded-full bg-[#1769b8]/25 blur-[120px]" aria-hidden="true" />
+
+      <div className="container-x pt-32 pb-16 md:pt-40 lg:pt-44 lg:pb-24">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Copy */}
+          <div className="lg:col-span-7">
+            <motion.p {...rise(0.1)} className="eyebrow text-[#74b7f1]">
+              BB BENGAL & CO – Commercial Interior Design Experts
+            </motion.p>
+
+            <motion.h1
+              {...rise(0.2)}
+              className="mt-6 font-display font-extrabold tracking-[-0.03em] leading-[0.98] text-[2.75rem] sm:text-6xl lg:text-7xl xl:text-[5.5rem]"
+            >
+              Developing &amp;{" "}
+              <span className="block bg-gradient-to-r from-[#74b7f1] via-[#3d9be9] to-[#8f84f5] bg-clip-text text-transparent pb-2">
+                Civil Construction
+              </span>
+            </motion.h1>
+
+            <motion.p {...rise(0.35)} className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-on-ink-muted">
               Smart interior solutions for modern businesses—designed to enhance functionality, aesthetics, and brand identity.
-            </p>
-            
-            {/* Mobile Actions: Buttons & Tags */}
-            <div className="md:hidden space-y-6">
-              <div className="flex flex-wrap gap-3">
-                <a href="#contact" className="px-6 py-3 text-sm rounded-full bg-blue-500 hover:bg-blue-600 text-white font-medium shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
-                  Talk to us
-                </a>
-                <a
-                  href="#services"
-                  className="px-6 py-3 text-sm rounded-full border-2 border-blue-500/50 hover:border-blue-400 text-slate-900 dark:text-white hover:bg-blue-500/10 dark:hover:bg-blue-500/20 backdrop-blur-sm transition-all duration-300 hover:scale-105"
-                >
-                  View services
-                </a>
+            </motion.p>
+
+            <motion.div {...rise(0.5)} className="mt-10 flex flex-wrap gap-3">
+              <a href="#contact" className="btn btn-primary">
+                Talk to us
+                <ArrowRight className="btn-arrow w-4 h-4" />
+              </a>
+              <a href="#services" className="btn btn-outline-ink">
+                View services
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
+            className="lg:col-span-5"
+          >
+            <div className="corner-marks mx-auto max-w-md lg:max-w-none">
+              <div className="relative aspect-[4/5] sm:aspect-[5/5] lg:aspect-[4/5] overflow-hidden rounded-[6px] ring-1 ring-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+                <Picture
+                  src="/civil1.avif"
+                  alt="Commercial interior design and civil engineering concept"
+                  priority
+                  width="963"
+                  height="1280"
+                  className="absolute inset-0"
+                  imgClassName="h-full w-full object-cover animate-[heroZoom_18s_ease-out_both]"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
+      </div>
 
-        {/* Mobile Image */}
-        <div className="md:hidden mt-6">
-          <div className="relative aspect-4/3 w-full max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-blue-200/70 dark:border-blue-900/50 bg-blue-900/10 dark:bg-blue-900/20 backdrop-blur-xl shadow-2xl">
-            <picture>
-              <source srcSet="/civil1.avif" type="image/avif" />
-              <source srcSet="/civil1.webp" type="image/webp" />
-              <img
-                src="/civil1.jpeg"
-                alt="Commercial interior design and civil engineering concept"
-                className="h-full w-full object-cover"
-              />
-            </picture>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-blue-500/25 dark:from-[#0a0f1e]/80 dark:to-blue-500/40" />
-          </div>
-        </div>
-
-        {/* Desktop Image */}
-        <div className="hidden md:block mt-6 w-full">
-          <div className="relative w-full aspect-21/9 rounded-2xl overflow-hidden border-2 border-blue-200/70 dark:border-blue-900/50 bg-blue-900/10 dark:bg-blue-900/20 backdrop-blur-xl shadow-2xl">
-            <picture>
-              <source srcSet="/civil1.avif" type="image/avif" />
-              <source srcSet="/civil1.webp" type="image/webp" />
-              <img
-                src="/civil1.jpeg"
-                alt="Commercial interior design and civil engineering concept"
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-            </picture>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-blue-500/25 dark:from-[#0a0f1e]/60 dark:to-blue-500/40" />
-          </div>
-        </div>
-
-        {/* Desktop Actions: Buttons & Tags (After Image) */}
-        <div className="hidden md:flex flex-col gap-4 mt-6">
-          <div className="flex flex-wrap gap-3">
-            <a href="#contact" className="px-6 py-3 text-sm rounded-full bg-blue-500 hover:bg-blue-600 text-white font-medium shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
-              Talk to us
-            </a>
-            <a
-              href="#services"
-              className="px-6 py-3 text-sm rounded-full border-2 border-blue-500/50 hover:border-blue-400 text-slate-900 dark:text-white hover:bg-blue-500/10 dark:hover:bg-blue-500/20 backdrop-blur-sm transition-all duration-300 hover:scale-105"
-            >
-              View services
-            </a>
-          </div>
+      {/* Services ticker (titles from the services list) */}
+      <div className="relative border-t border-white/10 bg-white/[0.02] overflow-hidden" aria-hidden="true">
+        <div className="flex w-max animate-marquee py-5 hover:[animation-play-state:paused]">
+          {[...serviceList, ...serviceList].map((s, i) => (
+            <span key={i} className="flex items-center gap-6 px-6 font-display text-sm sm:text-base font-semibold uppercase tracking-[0.18em] text-white/55 whitespace-nowrap">
+              {s.title}
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#3d9be9]" />
+            </span>
+          ))}
         </div>
       </div>
     </section>

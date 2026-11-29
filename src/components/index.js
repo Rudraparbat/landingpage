@@ -14,3 +14,7 @@ export { default as SocialBar } from "./SocialBar";
 export { default as SectionTitle } from "./SectionTitle";
 export { default as ServiceCard } from "./ServiceCard";
 export { default as WorkCard } from "./WorkCard";
+// Shared UI primitives
+export { default as Reveal } from "./Reveal";
+export { default as Picture } from "./Picture";
+export { default as FilterTabs } from "./FilterTabs";
